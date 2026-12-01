@@ -215,6 +215,9 @@ const translations = {
       "FleetProof is an academic software project by Blip focused on traceable vehicle intelligence, continuous monitoring and collaborative resolution workflows.",
     aboutDisclaimer:
       "FleetProof does not replace official certificates or legal advice. Every result must preserve its source, consultation date and evidence.",
+    teamTitle: "Meet the BLIP team",
+    teamText: "Our five members share their contributions and reflections on building FleetProof.",
+    teamLink: "Watch About the Team on YouTube",
     videoTitle: "About the Product video",
     videoText: "Narrated in Spanish, with Spanish and English subtitles. The application shows demo data.",
 
@@ -369,6 +372,9 @@ const translations = {
       "FleetProof es un proyecto académico de software de Blip enfocado en inteligencia vehicular trazable, monitoreo continuo y flujos colaborativos de resolución.",
     aboutDisclaimer:
       "FleetProof no reemplaza certificados oficiales ni asesoría legal. Cada resultado debe conservar su fuente, fecha de consulta y evidencia.",
+    teamTitle: "Conoce al equipo BLIP",
+    teamText: "Los cinco integrantes comparten sus aportes y reflexiones sobre el desarrollo de FleetProof.",
+    teamLink: "Ver About the Team en YouTube",
     videoTitle: "Video About the Product",
     videoText: "Narrado en español, con subtítulos en español e inglés. La aplicación muestra datos de demostración.",
 
