@@ -228,7 +228,7 @@ const translations = {
     terms: "Terms",
     privacy: "Privacy",
     academicNote:
-      "Academic working document. Names, prices and metrics require validation.",
+      "Academic project by BLIP.",
 
     routeNotice:
       "This route of the Web Application is not available right now. Please try again later.",
@@ -385,7 +385,7 @@ const translations = {
     terms: "Términos",
     privacy: "Privacidad",
     academicNote:
-      "Documento de trabajo académico. Nombres, precios y métricas requieren validación.",
+      "Proyecto académico de BLIP.",
 
     routeNotice:
       "Esta ruta de la Web Application no está disponible en este momento. Inténtalo más tarde.",
