@@ -179,28 +179,28 @@ const translations = {
     plansEyebrow: "SUBSCRIPTION PLANS",
     plansTitle: "Choose the perfect plan",
     plansLead:
-      "Initial academic proposal. Prices and limits must be validated with target users.",
+      "Choose individual monitoring or save 15% per vehicle with at least five registered vehicles.",
     personalAudience: "For owners and independent drivers.",
     starterAudience: "For taxi, delivery and small fleets.",
     businessAudience: "For medium fleet operators.",
-    perMonth: "/month",
-    personalPlan1: "1–2 vehicles",
-    personalPlan2: "1 complete monthly check",
+    perMonth: "/week",
+    personalPlan1: "1 monitored vehicle",
+    personalPlan2: "Weekly monitoring subscription",
     personalPlan3: "History and alerts",
     personalPlan4: "1 user",
-    starterPlan1: "Up to 25 vehicles",
+    starterPlan1: "Minimum 5 registered vehicles",
     starterPlan2: "CSV fleet import",
     starterPlan3: "Dashboard and consolidated reports",
-    starterPlan4: "Cases and up to 5 users",
-    businessPlan1: "Up to 100–150 vehicles",
-    businessPlan2: "Branches and user roles",
-    businessPlan3: "Audit trail and more checks",
-    businessPlan4: "Exports and priority support",
+    starterPlan4: "15% discount per vehicle",
+    businessPlan1: "5 vehicles: S/ 38.25 per week",
+    businessPlan2: "Additional vehicles: S/ 7.65 per week",
+    businessPlan3: "Monitoring history and alerts",
+    businessPlan4: "Cases and closure evidence",
     popular: "Most popular",
     bestValue: "Best value",
-    contactSales: "Contact sales",
+    contactSales: "Get started",
     pricingNote:
-      "The one-time report can remain available as an additional purchase. Subscription limits must be enforced by the product, not only displayed on this page.",
+      "Vehicle reports are purchased separately. Register to choose your subscription and continue with payment in the application. Amounts are in Peruvian soles.",
 
     sourcesEyebrow: "TRACEABILITY FIRST",
     sourcesTitle: "Source and date attached to every result",
@@ -228,7 +228,7 @@ const translations = {
     terms: "Terms",
     privacy: "Privacy",
     academicNote:
-      "Academic working document. Names, prices and metrics require validation.",
+      "Academic project by BLIP.",
 
     routeNotice:
       "This route of the Web Application is not available right now. Please try again later.",
@@ -336,28 +336,28 @@ const translations = {
     plansEyebrow: "PLANES DE SUSCRIPCIÓN",
     plansTitle: "Elige el plan ideal",
     plansLead:
-      "Propuesta académica inicial. Los precios y límites deben validarse con usuarios objetivo.",
+      "Elige monitoreo individual o ahorra 15% por vehículo desde cinco vehículos registrados.",
     personalAudience: "Para propietarios y conductores independientes.",
     starterAudience: "Para taxi, reparto y flotas pequeñas.",
     businessAudience: "Para operadores de flota medianos.",
-    perMonth: "/mes",
-    personalPlan1: "1–2 vehículos",
-    personalPlan2: "1 consulta completa mensual",
+    perMonth: "/semana",
+    personalPlan1: "1 vehículo monitoreado",
+    personalPlan2: "Suscripción semanal de monitoreo",
     personalPlan3: "Historial y alertas",
     personalPlan4: "1 usuario",
-    starterPlan1: "Hasta 25 vehículos",
+    starterPlan1: "Mínimo 5 vehículos registrados",
     starterPlan2: "Carga de flota por CSV",
     starterPlan3: "Dashboard y reportes consolidados",
-    starterPlan4: "Casos y hasta 5 usuarios",
-    businessPlan1: "Hasta 100–150 vehículos",
-    businessPlan2: "Sedes y roles de usuario",
-    businessPlan3: "Auditoría y más consultas",
-    businessPlan4: "Exportaciones y soporte prioritario",
+    starterPlan4: "15% de descuento por vehículo",
+    businessPlan1: "5 vehículos: S/ 38.25 por semana",
+    businessPlan2: "Vehículo adicional: S/ 7.65 por semana",
+    businessPlan3: "Historial de monitoreo y alertas",
+    businessPlan4: "Casos y evidencia de cierre",
     popular: "Más popular",
     bestValue: "Mejor relación precio-beneficios",
-    contactSales: "Contactar ventas",
+    contactSales: "Comenzar",
     pricingNote:
-      "El reporte unitario puede mantenerse como compra adicional. Los límites de suscripción deben aplicarse realmente en el producto, no solo mostrarse en esta página.",
+      "El reporte vehicular se compra por separado. Regístrate para elegir tu suscripción y continuar con el pago dentro de la aplicación. Importes en soles.",
 
     sourcesEyebrow: "TRAZABILIDAD PRIMERO",
     sourcesTitle: "Fuente y fecha asociadas a cada resultado",
@@ -385,7 +385,7 @@ const translations = {
     terms: "Términos",
     privacy: "Privacidad",
     academicNote:
-      "Documento de trabajo académico. Nombres, precios y métricas requieren validación.",
+      "Proyecto académico de BLIP.",
 
     routeNotice:
       "Esta ruta de la Web Application no está disponible en este momento. Inténtalo más tarde.",
@@ -401,7 +401,7 @@ const planCurrencyFormatter = {
   en: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }),
   es: new Intl.NumberFormat("es-PE", {
     style: "currency", currency: "PEN",
-    minimumFractionDigits: 0, maximumFractionDigits: 0
+    minimumFractionDigits: 2, maximumFractionDigits: 2
   })
 };
 
@@ -443,8 +443,8 @@ function translatePage(language) {
   });
 
   document.querySelectorAll("[data-price-pen][data-price-usd]").forEach((price) => {
-    const amount = language === "en" ? price.dataset.priceUsd : price.dataset.pricePen;
-    price.textContent = planCurrencyFormatter[language].format(Number(amount));
+    const amount = price.dataset.pricePen;
+    price.textContent = planCurrencyFormatter.es.format(Number(amount));
   });
 
   languageLabel.textContent = language === "en" ? "ES" : "EN";
@@ -618,9 +618,9 @@ const APP_ROUTES = {
   register: `${WEB_APP_URL}/register`,
   fleetOnboarding: `${WEB_APP_URL}/app/fleets`,
   personalReport: `${WEB_APP_URL}/app/reports`,
-  personalPlan: `${WEB_APP_URL}/app/subscriptions`,
-  starterPlan: `${WEB_APP_URL}/app/subscriptions`,
-  businessPlan: `${WEB_APP_URL}/app/subscriptions`
+  personalPlan: `${WEB_APP_URL}/register?plan=weekly&audience=personal`,
+  starterPlan: `${WEB_APP_URL}/register?plan=weekly&audience=business`,
+  businessPlan: `${WEB_APP_URL}/register?plan=weekly&audience=business`
 };
 
 const toast = document.getElementById("toast");
