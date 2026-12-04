@@ -1739,3 +1739,9 @@ body.modal-open { overflow: hidden; }
   opacity: 1;
 }
 
+
+/* Keep subscription actions readable and operable on narrow screens. */
+.plan-button { min-height: 44px; white-space: normal; text-align: center; }
+.plan-price > span { font-variant-numeric: tabular-nums; }
+.plan-button:focus-visible { outline: 3px solid #087f8c; outline-offset: 4px; }
+@media (max-width: 480px) { .plan-card { min-width: 0; } .plan-price { flex-wrap: wrap; } }
