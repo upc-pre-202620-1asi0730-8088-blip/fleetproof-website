@@ -618,9 +618,9 @@ const APP_ROUTES = {
   register: `${WEB_APP_URL}/register`,
   fleetOnboarding: `${WEB_APP_URL}/app/fleets`,
   personalReport: `${WEB_APP_URL}/app/reports`,
-  personalPlan: `${WEB_APP_URL}/app/subscriptions`,
-  starterPlan: `${WEB_APP_URL}/app/subscriptions`,
-  businessPlan: `${WEB_APP_URL}/app/subscriptions`
+  personalPlan: `${WEB_APP_URL}/register?plan=weekly&audience=personal`,
+  starterPlan: `${WEB_APP_URL}/register?plan=weekly&audience=business`,
+  businessPlan: `${WEB_APP_URL}/register?plan=weekly&audience=business`
 };
 
 const toast = document.getElementById("toast");
